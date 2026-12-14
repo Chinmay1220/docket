@@ -49,6 +49,7 @@ District Clerk website ──► 01_download.py ──► data/raw/*.txt        
                           02_build_model.py ──► data/model/*.parquet   (star schema, DuckDB SQL)
                         03_generate_pbip.py ──► powerbi/Docket.pbip     (model and report as code)
                           04_export_web.py ──► web/data/*.json         (summaries for the web version)
+                       05_deploy_fabric.py ──► Microsoft Fabric         (Lakehouse, notebook, Direct Lake model, report)
 ```
 
 1. **Download.** `01_download.py` reads the clerk's Public Datasets page and downloads the weekly
@@ -70,6 +71,14 @@ District Clerk website ──► 01_download.py ──► data/raw/*.txt        
    measures. `web/` is a static site (HTML, CSS and [Apache ECharts](https://echarts.apache.org)) that
    GitHub Pages serves on every push. Its numbers were checked against the Power BI model: 32 values
    across two fiscal years and both divisions, plus the all-years totals, match exactly.
+5. **Deploy to Microsoft Fabric.** `05_deploy_fabric.py` builds the same report in a Fabric workspace
+   through the Fabric REST API. A Lakehouse holds the data. A PySpark notebook
+   ([fabric/build_lakehouse.py](fabric/build_lakehouse.py)) downloads the extract inside Fabric, runs
+   `01_download.py` and `02_build_model.py` unchanged, and saves the 16 tables as Delta tables. The
+   semantic model is the same TMDL converted to Direct Lake, so it reads those Delta tables without an
+   import refresh. The notebook runs every Monday, so the report follows the clerk's weekly updates. In
+   Fabric the headline numbers (filings, dispositions, clearance rate, pending cases, median days and
+   the data quality counts) match the laptop build exactly.
 
 ## Run it
 
@@ -87,6 +96,10 @@ Open `powerbi/Docket.pbip` in Power BI Desktop and click **Refresh**. If you clo
 the `DataFolder` parameter at your `data/model/` folder (Home > Transform data > Edit parameters).
 
 To preview the web version locally, run `python -m http.server -d web` and open http://localhost:8000.
+
+To deploy to Fabric you need your own Fabric trial or capacity (app.fabric.microsoft.com > profile picture >
+Start trial). Then run `pip install azure-identity requests` and `python pipeline/05_deploy_fabric.py`. The
+first run opens a browser window to sign in and takes about 10 minutes; running it again updates every item.
 
 ## Data quality
 

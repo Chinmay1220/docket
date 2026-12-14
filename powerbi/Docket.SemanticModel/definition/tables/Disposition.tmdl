@@ -1,0 +1,40 @@
+/// How a case ended, as recorded by the clerk, grouped into outcomes.
+table Disposition
+
+	column 'Disposition Key'
+		dataType: int64
+		isHidden
+		isKey
+		summarizeBy: none
+		sourceColumn: Disposition Key
+
+	column Disposition
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Disposition
+
+	column Outcome
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Outcome
+		sortByColumn: 'Outcome Sort'
+
+	column 'Outcome Sort'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Outcome Sort
+
+	column 'Went to Trial'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Went to Trial
+
+	partition Disposition = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dispositions.parquet"))
+				in
+				    Source
+

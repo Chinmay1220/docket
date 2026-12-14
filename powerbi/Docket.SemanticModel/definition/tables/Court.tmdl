@@ -1,0 +1,52 @@
+/// Criminal courts. Courts 1 to 16 are County Criminal Courts at Law (misdemeanors); numbered district courts hear felonies.
+table Court
+
+	column 'Court Key'
+		dataType: int64
+		isHidden
+		isKey
+		summarizeBy: none
+		sourceColumn: Court Key
+
+	column Court
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Court
+		sortByColumn: 'Court Sort'
+
+	column 'Court Short'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Court Short
+		sortByColumn: 'Court Sort'
+
+	column 'Court Number'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Court Number
+
+	column Division
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Division
+
+	column 'Court Type'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Court Type
+
+	column 'Court Sort'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Court Sort
+
+	partition Court = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "courts.parquet"))
+				in
+				    Source
+

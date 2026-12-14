@@ -1,0 +1,47 @@
+/// Records flagged by each data-quality rule, by filing month and court.
+table 'Data Quality'
+
+	/// Records flagged by the rule(s) in context. One record can fail several rules.
+	measure 'Records Flagged' = SUM ( 'Data Quality'[Flagged] )
+		formatString: #,0
+		displayFolder: Data quality
+
+	/// Duplicate copies removed before counting.
+	measure 'Duplicates Removed' = CALCULATE ( [Records Flagged], 'DQ Rule'[Rule Key] = 1 ) + 0
+		formatString: #,0
+		displayFolder: Data quality
+
+	column 'Rule Key'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Rule Key
+
+	column 'Filed Month'
+		dataType: dateTime
+		isHidden
+		summarizeBy: none
+		sourceColumn: Filed Month
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Court Key'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Court Key
+
+	column Flagged
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Flagged
+
+	partition 'Data Quality' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dq_issues.parquet"))
+				in
+				    Source
+

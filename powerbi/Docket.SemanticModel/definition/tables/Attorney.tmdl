@@ -1,0 +1,35 @@
+/// How the defense attorney is connected to the case (appointed, public defender, hired).
+table Attorney
+
+	column 'Attorney Key'
+		dataType: int64
+		isHidden
+		isKey
+		summarizeBy: none
+		sourceColumn: Attorney Key
+
+	column 'Attorney Connection'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Attorney Connection
+
+	column 'Attorney Type'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Attorney Type
+		sortByColumn: 'Attorney Type Sort'
+
+	column 'Attorney Type Sort'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Attorney Type Sort
+
+	partition Attorney = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "attorneys.parquet"))
+				in
+				    Source
+

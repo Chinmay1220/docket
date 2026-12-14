@@ -1,0 +1,45 @@
+/// The data-quality rule book: what each rule checks and why it matters.
+table 'DQ Rule'
+
+	column 'Rule Key'
+		dataType: int64
+		isHidden
+		isKey
+		summarizeBy: none
+		sourceColumn: Rule Key
+
+	column Rule
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Rule
+
+	column 'What It Checks'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: What It Checks
+
+	column Severity
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Severity
+		sortByColumn: 'Severity Sort'
+
+	column 'Severity Sort'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Severity Sort
+
+	column 'Why It Matters'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Why It Matters
+
+	partition 'DQ Rule' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dq_rules.parquet"))
+				in
+				    Source
+

@@ -1,0 +1,33 @@
+/// Current case status code from the clerk's data dictionary.
+table 'Case Status'
+
+	column 'Status Key'
+		dataType: int64
+		isHidden
+		isKey
+		summarizeBy: none
+		sourceColumn: Status Key
+
+	column 'Status Code'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Status Code
+
+	column 'Case Status'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Case Status
+
+	column 'Status Group'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Status Group
+
+	partition 'Case Status' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "statuses.parquet"))
+				in
+				    Source
+

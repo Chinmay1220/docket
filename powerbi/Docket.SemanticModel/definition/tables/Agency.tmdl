@@ -1,0 +1,28 @@
+/// Complainant (usually arresting) agency. The 12 largest keep their names; the rest are grouped.
+table Agency
+
+	column 'Agency Key'
+		dataType: int64
+		isHidden
+		isKey
+		summarizeBy: none
+		sourceColumn: Agency Key
+
+	column 'Agency (as recorded)'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Agency (as recorded)
+
+	column Agency
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Agency
+
+	partition Agency = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "agencies.parquet"))
+				in
+				    Source
+

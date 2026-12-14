@@ -1,0 +1,89 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.0.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY24SU10",
+      "reportVersionAtImport": {
+        "visual": "1.8.97",
+        "report": "2.0.97",
+        "page": "1.3.97"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "docket-theme.json",
+      "reportVersionAtImport": {
+        "visual": "1.8.97",
+        "report": "2.0.97",
+        "page": "1.3.97"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY24SU10",
+          "path": "BaseThemes/CY24SU10.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "docket-theme.json",
+          "path": "docket-theme.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "bg_overview.png",
+          "path": "bg_overview.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg_backlog.png",
+          "path": "bg_backlog.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg_caseMix.png",
+          "path": "bg_caseMix.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg_courts.png",
+          "path": "bg_courts.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg_outcomes.png",
+          "path": "bg_outcomes.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg_dataQuality.png",
+          "path": "bg_dataQuality.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg_about.png",
+          "path": "bg_about.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "defaultFilterActionIsDataFilter": true,
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true
+  }
+}

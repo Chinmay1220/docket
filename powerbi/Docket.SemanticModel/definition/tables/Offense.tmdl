@@ -1,0 +1,33 @@
+/// Current offense on the case, grouped into categories by keyword rules (see pipeline/02_build_model.py).
+table Offense
+
+	column 'Offense Key'
+		dataType: int64
+		isHidden
+		isKey
+		summarizeBy: none
+		sourceColumn: Offense Key
+
+	column 'Offense Code'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Offense Code
+
+	column Offense
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Offense
+
+	column 'Offense Category'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Offense Category
+
+	partition Offense = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "offenses.parquet"))
+				in
+				    Source
+

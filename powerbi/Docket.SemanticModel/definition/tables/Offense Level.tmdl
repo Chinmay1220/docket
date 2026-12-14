@@ -1,0 +1,35 @@
+/// Texas offense levels, from capital felony down to Class C misdemeanor.
+table 'Offense Level'
+
+	column 'Level Key'
+		dataType: int64
+		isHidden
+		isKey
+		summarizeBy: none
+		sourceColumn: Level Key
+
+	column 'Offense Level'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Offense Level
+		sortByColumn: 'Level Sort'
+
+	column 'Level Group'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Level Group
+
+	column 'Level Sort'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Level Sort
+
+	partition 'Offense Level' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "offense_levels.parquet"))
+				in
+				    Source
+

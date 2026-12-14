@@ -1,0 +1,4 @@
+/// Folder holding the parquet files written by pipeline/02_build_model.py. Change this after cloning the repo.
+expression DataFolder = "C:\Users\sawan\docket\data\model\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+
+	annotation PBI_ResultType = Text

@@ -1,0 +1,35 @@
+/// What happened after deferred adjudication or probation: the later supervision event on the case, if any.
+table 'Later Event'
+
+	column 'Later Event Key'
+		dataType: int64
+		isHidden
+		isKey
+		summarizeBy: none
+		sourceColumn: Later Event Key
+
+	column 'Later Event'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Later Event
+
+	column 'Later Event Group'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Later Event Group
+		sortByColumn: 'Later Event Sort'
+
+	column 'Later Event Sort'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Later Event Sort
+
+	partition 'Later Event' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "later_events.parquet"))
+				in
+				    Source
+

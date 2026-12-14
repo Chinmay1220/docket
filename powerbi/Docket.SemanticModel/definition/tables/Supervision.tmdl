@@ -1,0 +1,89 @@
+/// One row per case number sentenced to deferred adjudication or probation, with how the term ended. Built across all of a case's filings, because a revocation overwrites the original filing's disposition.
+table Supervision
+
+	/// Deferred adjudication or probation sentences given in the period, through FY2021 so most terms have had time to end.
+	measure 'Supervision Terms' =
+			CALCULATE (
+			    COUNTROWS ( 'Supervision' ),
+			    KEEPFILTERS ( 'Calendar'[Fiscal Year Number] <= 2021 ),
+			    KEEPFILTERS ( NOT ISBLANK ( 'Calendar'[Date] ) )
+			)
+		formatString: #,0
+		displayFolder: Outcomes
+
+	/// Of supervision terms with a recorded ending, the share completed rather than revoked, adjudicated or ended unsatisfactorily.
+	measure 'Supervision Completion Rate' =
+			DIVIDE (
+			    CALCULATE ( [Supervision Terms], 'Supervision'[Ending] = "Completed" ),
+			    CALCULATE ( [Supervision Terms], 'Supervision'[Ending] <> "No end recorded" )
+			)
+		formatString: 0.0%
+		displayFolder: Outcomes
+
+	/// Of supervision terms with a recorded ending, the share revoked or adjudicated guilty.
+	measure 'Revocation Rate' =
+			DIVIDE (
+			    CALCULATE ( [Supervision Terms], 'Supervision'[Ending] = "Revoked or adjudicated" ),
+			    CALCULATE ( [Supervision Terms], 'Supervision'[Ending] <> "No end recorded" )
+			)
+		formatString: 0.0%
+		displayFolder: Outcomes
+
+	column 'Sentence Date'
+		dataType: dateTime
+		isHidden
+		summarizeBy: none
+		sourceColumn: Sentence Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Sentence
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Sentence
+		sortByColumn: 'Sentence Sort'
+
+	column 'Sentence Sort'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Sentence Sort
+
+	column 'Court Key'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Court Key
+
+	column 'Level Key'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Level Key
+
+	column Ending
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Ending
+		sortByColumn: 'Ending Sort'
+
+	column 'Ending Sort'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Ending Sort
+
+	column 'Days to End'
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Days to End
+
+	partition Supervision = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "supervision.parquet"))
+				in
+				    Source
+

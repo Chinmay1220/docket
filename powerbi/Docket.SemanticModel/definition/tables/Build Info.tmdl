@@ -1,0 +1,31 @@
+/// When the source extract was produced and how many rows were read.
+table 'Build Info'
+
+	column 'Extract Date'
+		dataType: dateTime
+		formatString: mmm d, yyyy
+		summarizeBy: none
+		sourceColumn: Extract Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Rows Read'
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Rows Read
+
+	column 'Exact Duplicates'
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Exact Duplicates
+
+	partition 'Build Info' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "meta.parquet"))
+				in
+				    Source
+

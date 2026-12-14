@@ -1,0 +1,214 @@
+/// One row per criminal case filing in Harris County district and county criminal courts, filed since 2000 (later supervision events folded in). Personal fields removed.
+table Cases
+
+	/// New criminal cases filed in the period (excludes motions to revoke or adjudicate and other proceedings).
+	measure 'New Cases Filed' = CALCULATE ( COUNTROWS ( 'Cases' ), 'Filing Type'[Filing Type] = "New case", KEEPFILTERS ( NOT ISBLANK ( 'Calendar'[Date] ) ) )
+		formatString: #,0
+		displayFolder: Caseload
+
+	/// New cases whose disposition date falls in the period.
+	measure 'Cases Disposed' =
+			CALCULATE (
+			    COUNTROWS ( 'Cases' ),
+			    USERELATIONSHIP ( 'Cases'[Disposed Date], 'Calendar'[Date] ),
+			    'Filing Type'[Filing Type] = "New case",
+			    NOT ISBLANK ( 'Cases'[Disposed Date] ),
+			    KEEPFILTERS ( NOT ISBLANK ( 'Calendar'[Date] ) )
+			)
+		formatString: #,0
+		displayFolder: Caseload
+
+	/// Cases disposed divided by new cases filed. Above 100% means the backlog is shrinking.
+	measure 'Clearance Rate' = DIVIDE ( [Cases Disposed], [New Cases Filed] )
+		formatString: 0.0%
+		displayFolder: Caseload
+
+	/// Bar color for clearance rate: highlights periods when the backlog grew fastest (under 95%).
+	measure 'Clearance Color' = IF ( [Clearance Rate] < 0.95, "#f47230", "#BDBDBD" )
+		displayFolder: Formatting
+
+	/// Motions to revoke probation or adjudicate guilt filed on existing cases.
+	measure 'Motions to Revoke Filed' = CALCULATE ( COUNTROWS ( 'Cases' ), 'Filing Type'[Filing Type] = "Motion to revoke or adjudicate", KEEPFILTERS ( NOT ISBLANK ( 'Calendar'[Date] ) ) )
+		formatString: #,0
+		displayFolder: Caseload
+
+	/// New cases filed in felony (district) courts.
+	measure 'Felony Cases Filed' = CALCULATE ( [New Cases Filed], 'Court'[Division] = "Felony" )
+		formatString: #,0
+		displayFolder: Caseload
+
+	/// New cases filed in misdemeanor (county) courts.
+	measure 'Misdemeanor Cases Filed' = CALCULATE ( [New Cases Filed], 'Court'[Division] = "Misdemeanor" )
+		formatString: #,0
+		displayFolder: Caseload
+
+	/// Median days from filing to disposition, for new cases disposed in the period.
+	measure 'Median Days to Disposition' =
+			CALCULATE (
+			    MEDIAN ( 'Cases'[Days to Disposition] ),
+			    USERELATIONSHIP ( 'Cases'[Disposed Date], 'Calendar'[Date] ),
+			    'Filing Type'[Filing Type] = "New case",
+			    KEEPFILTERS ( NOT ISBLANK ( 'Calendar'[Date] ) )
+			)
+		formatString: #,0
+		displayFolder: Time to disposition
+
+	/// Average days from filing to disposition, for new cases disposed in the period. Pulled up by a few very old cases; compare with the median.
+	measure 'Average Days to Disposition' =
+			CALCULATE (
+			    AVERAGE ( 'Cases'[Days to Disposition] ),
+			    USERELATIONSHIP ( 'Cases'[Disposed Date], 'Calendar'[Date] ),
+			    'Filing Type'[Filing Type] = "New case",
+			    KEEPFILTERS ( NOT ISBLANK ( 'Calendar'[Date] ) )
+			)
+		formatString: #,0
+		displayFolder: Time to disposition
+
+	/// Share of cases disposed in the period that took 180 days or less.
+	measure '% Disposed Within 180 Days' = DIVIDE ( CALCULATE ( [Cases Disposed], 'Cases'[Days to Disposition] <= 180 ), [Cases Disposed] )
+		formatString: 0%
+		displayFolder: Time to disposition
+
+	/// Share of disposed cases that were dismissed.
+	measure 'Dismissal Rate' = DIVIDE ( CALCULATE ( [Cases Disposed], 'Disposition'[Outcome] = "Dismissed" ), [Cases Disposed] )
+		formatString: 0.0%
+		displayFolder: Outcomes
+
+	/// Share of disposed cases ending in a conviction, including probation (community supervision after a guilty finding).
+	measure 'Conviction Rate' = DIVIDE ( CALCULATE ( [Cases Disposed], 'Disposition'[Outcome] IN { "Convicted", "Probation" } ), [Cases Disposed] )
+		formatString: 0.0%
+		displayFolder: Outcomes
+
+	/// Share of disposed cases given deferred adjudication (supervision without a conviction if completed).
+	measure 'Deferred Adjudication Rate' = DIVIDE ( CALCULATE ( [Cases Disposed], 'Disposition'[Outcome] = "Deferred adjudication" ), [Cases Disposed] )
+		formatString: 0.0%
+		displayFolder: Outcomes
+
+	/// Share of disposed cases decided by a jury or bench trial.
+	measure 'Trial Rate' = DIVIDE ( CALCULATE ( [Cases Disposed], 'Disposition'[Went to Trial] = "Yes" ), [Cases Disposed] )
+		formatString: 0.0%
+		displayFolder: Outcomes
+
+	/// Every filing record checked by the data-quality rules, including duplicate copies.
+	measure 'Records Checked' = CALCULATE ( COUNTROWS ( 'Cases' ), KEEPFILTERS ( NOT ISBLANK ( 'Calendar'[Date] ) ) ) + [Duplicates Removed]
+		formatString: #,0
+		displayFolder: Data quality
+
+	/// Records failing at least one data-quality rule (duplicate copies count once each).
+	measure 'Records With Issues' = CALCULATE ( COUNTROWS ( 'Cases' ), 'Cases'[DQ Issues] > 0, KEEPFILTERS ( NOT ISBLANK ( 'Calendar'[Date] ) ) ) + [Duplicates Removed]
+		formatString: #,0
+		displayFolder: Data quality
+
+	/// Records with issues divided by records checked.
+	measure 'Issue Rate' = DIVIDE ( [Records With Issues], [Records Checked] )
+		formatString: 0.0%
+		displayFolder: Data quality
+
+	column 'Filed Date'
+		dataType: dateTime
+		isHidden
+		summarizeBy: none
+		sourceColumn: Filed Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Disposed Date'
+		dataType: dateTime
+		isHidden
+		summarizeBy: none
+		sourceColumn: Disposed Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Court Key'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Court Key
+
+	column 'Level Key'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Level Key
+
+	column 'Offense Key'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Offense Key
+
+	column 'Disposition Key'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Disposition Key
+
+	column 'Status Key'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Status Key
+
+	column 'Attorney Key'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Attorney Key
+
+	column 'Agency Key'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Agency Key
+
+	column 'Filing Type Key'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Filing Type Key
+
+	column 'Later Event Key'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Later Event Key
+
+	column 'Bond Amount'
+		dataType: int64
+		formatString: \$#,0
+		summarizeBy: none
+		sourceColumn: Bond Amount
+
+	column 'Days to Disposition'
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Days to Disposition
+
+	column 'Is Pending'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Is Pending
+
+	column 'Pending Age Days'
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Pending Age Days
+
+	column 'DQ Issues'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: DQ Issues
+
+	partition Cases = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "cases.parquet"))
+				in
+				    Source
+

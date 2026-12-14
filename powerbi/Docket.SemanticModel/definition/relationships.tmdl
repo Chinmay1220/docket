@@ -1,0 +1,80 @@
+relationship rel01_Cases_FiledDate
+	fromColumn: Cases.'Filed Date'
+	toColumn: Calendar.Date
+
+relationship rel02_Cases_DisposedDate
+	isActive: false
+	fromColumn: Cases.'Disposed Date'
+	toColumn: Calendar.Date
+
+relationship rel03_Cases_CourtKey
+	fromColumn: Cases.'Court Key'
+	toColumn: Court.'Court Key'
+
+relationship rel04_Cases_LevelKey
+	fromColumn: Cases.'Level Key'
+	toColumn: 'Offense Level'.'Level Key'
+
+relationship rel05_Cases_OffenseKey
+	fromColumn: Cases.'Offense Key'
+	toColumn: Offense.'Offense Key'
+
+relationship rel06_Cases_DispositionKey
+	fromColumn: Cases.'Disposition Key'
+	toColumn: Disposition.'Disposition Key'
+
+relationship rel07_Cases_StatusKey
+	fromColumn: Cases.'Status Key'
+	toColumn: 'Case Status'.'Status Key'
+
+relationship rel08_Cases_AttorneyKey
+	fromColumn: Cases.'Attorney Key'
+	toColumn: Attorney.'Attorney Key'
+
+relationship rel09_Cases_AgencyKey
+	fromColumn: Cases.'Agency Key'
+	toColumn: Agency.'Agency Key'
+
+relationship rel10_Cases_FilingTypeKey
+	fromColumn: Cases.'Filing Type Key'
+	toColumn: 'Filing Type'.'Filing Type Key'
+
+relationship rel11_Cases_LaterEventKey
+	fromColumn: Cases.'Later Event Key'
+	toColumn: 'Later Event'.'Later Event Key'
+
+relationship rel12_Supervision_SentenceDate
+	fromColumn: Supervision.'Sentence Date'
+	toColumn: Calendar.Date
+
+relationship rel13_Supervision_CourtKey
+	fromColumn: Supervision.'Court Key'
+	toColumn: Court.'Court Key'
+
+relationship rel14_Supervision_LevelKey
+	fromColumn: Supervision.'Level Key'
+	toColumn: 'Offense Level'.'Level Key'
+
+relationship rel15_PendingSnapshot_MonthEnd
+	fromColumn: 'Pending Snapshot'.'Month End'
+	toColumn: Calendar.Date
+
+relationship rel16_PendingSnapshot_CourtKey
+	fromColumn: 'Pending Snapshot'.'Court Key'
+	toColumn: Court.'Court Key'
+
+relationship rel17_PendingSnapshot_LevelKey
+	fromColumn: 'Pending Snapshot'.'Level Key'
+	toColumn: 'Offense Level'.'Level Key'
+
+relationship rel18_DataQuality_FiledMonth
+	fromColumn: 'Data Quality'.'Filed Month'
+	toColumn: Calendar.Date
+
+relationship rel19_DataQuality_CourtKey
+	fromColumn: 'Data Quality'.'Court Key'
+	toColumn: Court.'Court Key'
+
+relationship rel20_DataQuality_RuleKey
+	fromColumn: 'Data Quality'.'Rule Key'
+	toColumn: 'DQ Rule'.'Rule Key'

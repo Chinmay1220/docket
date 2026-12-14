@@ -1,0 +1,40 @@
+/// Instrument type of the filing. New cases are counted separately from motions to revoke probation or adjudicate guilt, as OCA does.
+table 'Filing Type'
+
+	column 'Filing Type Key'
+		dataType: int64
+		isHidden
+		isKey
+		summarizeBy: none
+		sourceColumn: Filing Type Key
+
+	column 'Instrument Code'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Instrument Code
+
+	column Instrument
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Instrument
+
+	column 'Filing Type'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Filing Type
+		sortByColumn: 'Filing Type Sort'
+
+	column 'Filing Type Sort'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Filing Type Sort
+
+	partition 'Filing Type' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "filing_types.parquet"))
+				in
+				    Source
+

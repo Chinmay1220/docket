@@ -1,0 +1,67 @@
+/// New cases still open at each month end, by court, offense level and age. Built from every year downloaded, so older open cases are included.
+table 'Pending Snapshot'
+
+	/// New cases open at the end of the period (latest month end in the filter). Includes inactive cases such as outstanding warrants.
+	measure 'Pending Cases' =
+			VAR LastMonthEnd = MAX ( 'Pending Snapshot'[Month End] )
+			RETURN
+			    CALCULATE ( SUM ( 'Pending Snapshot'[Cases] ), 'Pending Snapshot'[Month End] = LastMonthEnd )
+		formatString: #,0
+		displayFolder: Backlog
+
+	/// Open cases filed more than 365 days before the period end.
+	measure 'Pending Over 1 Year' = CALCULATE ( [Pending Cases], 'Pending Snapshot'[Age Bucket] = "Over 1 year" )
+		formatString: #,0
+		displayFolder: Backlog
+
+	/// Share of open cases older than one year.
+	measure '% Pending Over 1 Year' = DIVIDE ( [Pending Over 1 Year], [Pending Cases] )
+		formatString: 0.0%
+		displayFolder: Backlog
+
+	column 'Month End'
+		dataType: dateTime
+		isHidden
+		summarizeBy: none
+		sourceColumn: Month End
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Court Key'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Court Key
+
+	column 'Level Key'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Level Key
+
+	column 'Age Bucket'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Age Bucket
+		sortByColumn: 'Age Bucket Sort'
+
+	column 'Age Bucket Sort'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Age Bucket Sort
+
+	column Cases
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: Cases
+
+	partition 'Pending Snapshot' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "pending_snapshot.parquet"))
+				in
+				    Source
+

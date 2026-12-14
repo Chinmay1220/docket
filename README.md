@@ -5,6 +5,10 @@ county), built from the District Clerk's public case-level extract. It measures 
 the way the Texas Office of Court Administration does: filings, dispositions, clearance rate,
 age of pending cases and time to disposition. It also includes a data-quality audit of the source.
 
+**Live web version: [chinmay1220.github.io/docket](https://chinmay1220.github.io/docket/)**. It has the same seven
+pages, filters and numbers, rebuilt as a website from the same model so anyone can click through it
+without Power BI.
+
 ![Overview page](docs/screenshots/overview.png)
 
 Other pages: [Backlog](docs/screenshots/backlog.png) · [Case mix](docs/screenshots/case_mix.png) · [Courts](docs/screenshots/courts.png) · [Outcomes](docs/screenshots/outcomes.png) · [Data quality](docs/screenshots/data_quality.png) · [About](docs/screenshots/about.png)
@@ -44,6 +48,7 @@ which apply to every page. Fiscal years follow the Texas state fiscal year, Sept
 District Clerk website ──► 01_download.py ──► data/raw/*.txt          (3.1 million rows, 51 columns)
                           02_build_model.py ──► data/model/*.parquet   (star schema, DuckDB SQL)
                         03_generate_pbip.py ──► powerbi/Docket.pbip     (model and report as code)
+                          04_export_web.py ──► web/data/*.json         (summaries for the web version)
 ```
 
 1. **Download.** `01_download.py` reads the clerk's Public Datasets page and downloads the weekly
@@ -60,6 +65,11 @@ District Clerk website ──► 01_download.py ──► data/raw/*.txt        
    13 designs, from plain white cards to dark themes ([all 13](docs/designs.jpg)). The default is
    `navyrail`. Every chart palette was checked for color-blind separation and contrast on its own
    card color.
+4. **Publish the web version.** `04_export_web.py` computes every chart's numbers from the Parquet model
+   for each fiscal year and division (58 small JSON files, about 600 KB) using SQL that mirrors the DAX
+   measures. `web/` is a static site (HTML, CSS and [Apache ECharts](https://echarts.apache.org)) that
+   GitHub Pages serves on every push. Its numbers were checked against the Power BI model: 32 values
+   across two fiscal years and both divisions, plus the all-years totals, match exactly.
 
 ## Run it
 
@@ -70,11 +80,13 @@ pip install duckdb pandas pyarrow openpyxl
 python pipeline/01_download.py              # all years from 2000; about 1.3 GB
 python pipeline/02_build_model.py           # about 40 seconds
 python pipeline/03_generate_pbip.py
+python pipeline/04_export_web.py            # web/data/*.json
 ```
 
-Open `powerbi/Docket.pbip` in Power BI Desktop and click **Refresh**. If you cloned the repo somewhere
-other than `C:\Users\sawan\docket`, first change the `DataFolder` parameter in Transform data
-(Home > Transform data > Edit parameters) to your `data/model/` folder.
+Open `powerbi/Docket.pbip` in Power BI Desktop and click **Refresh**. If you cloned the repo, first point
+the `DataFolder` parameter at your `data/model/` folder (Home > Transform data > Edit parameters).
+
+To preview the web version locally, run `python -m http.server -d web` and open http://localhost:8000.
 
 ## Data quality
 
@@ -93,7 +105,7 @@ blank attorney or offense-degree fields.
 
 The public extract includes defendant names, birth dates, addresses and person IDs. The pipeline never
 stores them. It keeps a hash of each raw row only to detect exact duplicates. The report shows counts,
-never individual cases.
+never individual cases, and the web version holds only counts, rates and medians.
 
 ## Known limits
 

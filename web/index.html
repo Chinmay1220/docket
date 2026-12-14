@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Docket · Harris County criminal court analytics</title>
+  <meta name="description" content="Caseload, backlog, outcomes and data quality for Harris County's criminal courts, measured the way the Texas Office of Court Administration measures court performance.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231B2847'/%3E%3Crect x='8' y='17' width='4' height='8' rx='1' fill='%23BDBDBD'/%3E%3Crect x='14' y='11' width='4' height='14' rx='1' fill='%23257de0'/%3E%3Crect x='20' y='7' width='4' height='18' rx='1' fill='%23f47230'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <aside class="rail">
+    <div class="brand">
+      <div class="brand-name">Docket</div>
+      <div class="brand-sub">Harris County criminal courts</div>
+    </div>
+    <nav class="nav" id="nav" aria-label="Pages"></nav>
+    <div class="filters">
+      <label class="filter">
+        <span>Fiscal year</span>
+        <select id="fy" aria-label="Fiscal year"></select>
+      </label>
+      <label class="filter">
+        <span>Division</span>
+        <select id="div" aria-label="Division">
+          <option value="all">All</option>
+          <option value="felony">Felony</option>
+          <option value="misdemeanor">Misdemeanor</option>
+        </select>
+      </label>
+    </div>
+    <div class="rail-foot">
+      <div id="asof">Through Nov 30, 2026</div>
+      <div>Source: Harris County District Clerk</div>
+      <a href="https://github.com/Chinmay1220/docket" target="_blank" rel="noopener">Code and Power BI file on GitHub</a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="page-head">
+      <h1 id="title">Harris County criminal courts: caseload overview</h1>
+      <p id="subtitle"></p>
+    </header>
+    <section class="kpis" id="kpis" aria-label="Headline numbers"></section>
+    <section class="grid" id="grid"></section>
+    <footer class="page-foot">
+      Web version of a Power BI report. Same data and measures; numbers match the .pbix.
+      <span id="partial"></span>
+    </footer>
+  </main>
+</body>
+</html>

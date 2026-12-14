@@ -1,20 +1,24 @@
 /// What happened after deferred adjudication or probation: the later supervision event on the case, if any.
 table 'Later Event'
+	lineageTag: 138a6ae5-9965-47d3-bec5-49a3ac0bf86f
 
 	column 'Later Event Key'
 		dataType: int64
 		isHidden
 		isKey
+		lineageTag: 4ea22c93-9b65-4042-bafe-6fa1cb6b4c0a
 		summarizeBy: none
 		sourceColumn: Later Event Key
 
 	column 'Later Event'
 		dataType: string
+		lineageTag: a9f12a3b-1e57-4e34-97a3-6259c523772e
 		summarizeBy: none
 		sourceColumn: Later Event
 
 	column 'Later Event Group'
 		dataType: string
+		lineageTag: 0a04ebd5-a7c9-4e3c-9b1b-8af037020fe7
 		summarizeBy: none
 		sourceColumn: Later Event Group
 		sortByColumn: 'Later Event Sort'
@@ -22,6 +26,7 @@ table 'Later Event'
 	column 'Later Event Sort'
 		dataType: int64
 		isHidden
+		lineageTag: 7e39e9d0-22fc-42b3-a2c9-434363ac0a89
 		summarizeBy: none
 		sourceColumn: Later Event Sort
 

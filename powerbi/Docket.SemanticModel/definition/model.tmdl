@@ -11,6 +11,8 @@ annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_QueryOrder = ["DataFolder", "Cases", "Calendar", "Court", "Offense Level", "Offense", "Disposition", "Case Status", "Attorney", "Agency", "Filing Type", "Later Event", "Supervision", "Pending Snapshot", "Data Quality", "DQ Rule", "Build Info"]
 
+annotation PBI_ProTooling = ["DevMode"]
+
 ref table Cases
 ref table Calendar
 ref table Court
@@ -27,3 +29,6 @@ ref table 'Pending Snapshot'
 ref table 'Data Quality'
 ref table 'DQ Rule'
 ref table 'Build Info'
+
+ref cultureInfo en-US
+

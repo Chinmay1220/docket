@@ -1,25 +1,30 @@
 /// Records flagged by each data-quality rule, by filing month and court.
 table 'Data Quality'
+	lineageTag: 10668cbd-7250-42fc-98ca-8307a9ad3317
 
 	/// Records flagged by the rule(s) in context. One record can fail several rules.
 	measure 'Records Flagged' = SUM ( 'Data Quality'[Flagged] )
 		formatString: #,0
 		displayFolder: Data quality
+		lineageTag: 54f7e44c-99c9-4652-b864-52418cb84dbe
 
 	/// Duplicate copies removed before counting.
 	measure 'Duplicates Removed' = CALCULATE ( [Records Flagged], 'DQ Rule'[Rule Key] = 1 ) + 0
 		formatString: #,0
 		displayFolder: Data quality
+		lineageTag: db74c9f5-4d7c-49dc-b9bc-7fe24b440436
 
 	column 'Rule Key'
 		dataType: int64
 		isHidden
+		lineageTag: 618ff531-87db-41e0-8f13-3fb963a2c39d
 		summarizeBy: none
 		sourceColumn: Rule Key
 
 	column 'Filed Month'
 		dataType: dateTime
 		isHidden
+		lineageTag: 01405f6c-5946-4736-814d-dc9ffc4367b6
 		summarizeBy: none
 		sourceColumn: Filed Month
 
@@ -28,12 +33,14 @@ table 'Data Quality'
 	column 'Court Key'
 		dataType: int64
 		isHidden
+		lineageTag: b21f3417-4083-4da5-b00c-11868f4c2a53
 		summarizeBy: none
 		sourceColumn: Court Key
 
 	column Flagged
 		dataType: int64
 		isHidden
+		lineageTag: 02df27fb-be98-42aa-9412-e1adbf875d4e
 		summarizeBy: none
 		sourceColumn: Flagged
 

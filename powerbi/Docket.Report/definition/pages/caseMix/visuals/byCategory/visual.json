@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "byCategory",
   "position": {
     "x": 240,
@@ -28,8 +28,8 @@
               },
               "queryRef": "Offense.Offense Category",
               "nativeQueryRef": "Offense category",
-              "displayName": "Offense category",
-              "active": true
+              "active": true,
+              "displayName": "Offense category"
             }
           ]
         },
@@ -68,8 +68,7 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

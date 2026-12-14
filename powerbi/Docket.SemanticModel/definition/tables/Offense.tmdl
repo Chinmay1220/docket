@@ -1,25 +1,30 @@
 /// Current offense on the case, grouped into categories by keyword rules (see pipeline/02_build_model.py).
 table Offense
+	lineageTag: 7babc0ef-6216-4c71-a365-29b1dd3107c8
 
 	column 'Offense Key'
 		dataType: int64
 		isHidden
 		isKey
+		lineageTag: 7da1c5d2-12ab-402a-a92e-5f8e4a2aba49
 		summarizeBy: none
 		sourceColumn: Offense Key
 
 	column 'Offense Code'
 		dataType: string
+		lineageTag: 79d27e01-150d-4137-9161-3af8085c6368
 		summarizeBy: none
 		sourceColumn: Offense Code
 
 	column Offense
 		dataType: string
+		lineageTag: e5da72fd-e107-42ee-b3ae-5cce28dfd908
 		summarizeBy: none
 		sourceColumn: Offense
 
 	column 'Offense Category'
 		dataType: string
+		lineageTag: b5b938eb-38e3-43ae-a32f-7e86c2e10d21
 		summarizeBy: none
 		sourceColumn: Offense Category
 

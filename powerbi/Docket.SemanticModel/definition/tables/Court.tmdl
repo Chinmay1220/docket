@@ -1,21 +1,25 @@
 /// Criminal courts. Courts 1 to 16 are County Criminal Courts at Law (misdemeanors); numbered district courts hear felonies.
 table Court
+	lineageTag: e9ebf421-211d-45ae-8a98-2d6972ac2d16
 
 	column 'Court Key'
 		dataType: int64
 		isHidden
 		isKey
+		lineageTag: 71df8fc6-b96c-4c3b-a79e-12a4b23c107e
 		summarizeBy: none
 		sourceColumn: Court Key
 
 	column Court
 		dataType: string
+		lineageTag: 7d2a43ea-d1a0-408b-8fb8-64a6cf40630a
 		summarizeBy: none
 		sourceColumn: Court
 		sortByColumn: 'Court Sort'
 
 	column 'Court Short'
 		dataType: string
+		lineageTag: f3cd7e86-c1e3-407e-85d1-d94adfb997c4
 		summarizeBy: none
 		sourceColumn: Court Short
 		sortByColumn: 'Court Sort'
@@ -23,22 +27,26 @@ table Court
 	column 'Court Number'
 		dataType: int64
 		formatString: 0
+		lineageTag: 7bb5265c-63a1-4191-9679-d38a8ddc53f3
 		summarizeBy: none
 		sourceColumn: Court Number
 
 	column Division
 		dataType: string
+		lineageTag: 4aeaa75c-c2aa-4630-9e9c-34587eec3405
 		summarizeBy: none
 		sourceColumn: Division
 
 	column 'Court Type'
 		dataType: string
+		lineageTag: beb70473-6256-4c54-a5cd-09b129b47d8d
 		summarizeBy: none
 		sourceColumn: Court Type
 
 	column 'Court Sort'
 		dataType: int64
 		isHidden
+		lineageTag: fb451367-280a-418a-8a30-498bbbeba27c
 		summarizeBy: none
 		sourceColumn: Court Sort
 

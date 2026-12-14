@@ -1,25 +1,30 @@
 /// The data-quality rule book: what each rule checks and why it matters.
 table 'DQ Rule'
+	lineageTag: f62e98db-8ce1-43a4-b545-e70eb18276f2
 
 	column 'Rule Key'
 		dataType: int64
 		isHidden
 		isKey
+		lineageTag: 55a6e064-36e0-481d-97e0-ac13129cf3ec
 		summarizeBy: none
 		sourceColumn: Rule Key
 
 	column Rule
 		dataType: string
+		lineageTag: 71b933f8-ba2f-4ce1-b285-879f013e6540
 		summarizeBy: none
 		sourceColumn: Rule
 
 	column 'What It Checks'
 		dataType: string
+		lineageTag: fc613215-b3a9-4fc7-ae37-e0f5ba3613cd
 		summarizeBy: none
 		sourceColumn: What It Checks
 
 	column Severity
 		dataType: string
+		lineageTag: 2107a4d6-7f92-4d26-bd51-1d4a0147820a
 		summarizeBy: none
 		sourceColumn: Severity
 		sortByColumn: 'Severity Sort'
@@ -27,11 +32,13 @@ table 'DQ Rule'
 	column 'Severity Sort'
 		dataType: int64
 		isHidden
+		lineageTag: acfcbf6a-81af-47bc-bfa3-665b3f79f912
 		summarizeBy: none
 		sourceColumn: Severity Sort
 
 	column 'Why It Matters'
 		dataType: string
+		lineageTag: 3877e8b0-09bc-4983-a492-ecb18ac86dc4
 		summarizeBy: none
 		sourceColumn: Why It Matters
 

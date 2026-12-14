@@ -1,25 +1,30 @@
 /// Current case status code from the clerk's data dictionary.
 table 'Case Status'
+	lineageTag: 5e22bff0-a9ea-4241-95c7-48f8794acd49
 
 	column 'Status Key'
 		dataType: int64
 		isHidden
 		isKey
+		lineageTag: aaf5d291-456b-4737-8ac5-c9b7353af96f
 		summarizeBy: none
 		sourceColumn: Status Key
 
 	column 'Status Code'
 		dataType: string
+		lineageTag: 6be41378-dc74-4644-809e-ea57b36b8bb5
 		summarizeBy: none
 		sourceColumn: Status Code
 
 	column 'Case Status'
 		dataType: string
+		lineageTag: b12e05c9-ef6b-41e3-86eb-cb6d84e00b25
 		summarizeBy: none
 		sourceColumn: Case Status
 
 	column 'Status Group'
 		dataType: string
+		lineageTag: d80b0a8e-4a5a-4294-9e93-f26d44a2a2c6
 		summarizeBy: none
 		sourceColumn: Status Group
 

@@ -1,5 +1,6 @@
 /// One row per case number sentenced to deferred adjudication or probation, with how the term ended. Built across all of a case's filings, because a revocation overwrites the original filing's disposition.
 table Supervision
+	lineageTag: b3fc96a0-a10a-47b1-9538-fac541b8e4a4
 
 	/// Deferred adjudication or probation sentences given in the period, through FY2021 so most terms have had time to end.
 	measure 'Supervision Terms' =
@@ -10,6 +11,7 @@ table Supervision
 			)
 		formatString: #,0
 		displayFolder: Outcomes
+		lineageTag: c18ae339-e1ae-4177-883b-cc43c0548b34
 
 	/// Of supervision terms with a recorded ending, the share completed rather than revoked, adjudicated or ended unsatisfactorily.
 	measure 'Supervision Completion Rate' =
@@ -19,6 +21,7 @@ table Supervision
 			)
 		formatString: 0.0%
 		displayFolder: Outcomes
+		lineageTag: bbc6619d-32fc-457f-ba54-c7642765c645
 
 	/// Of supervision terms with a recorded ending, the share revoked or adjudicated guilty.
 	measure 'Revocation Rate' =
@@ -28,10 +31,12 @@ table Supervision
 			)
 		formatString: 0.0%
 		displayFolder: Outcomes
+		lineageTag: 7e65e52c-53c3-4468-8592-ae349410f9c7
 
 	column 'Sentence Date'
 		dataType: dateTime
 		isHidden
+		lineageTag: e5f37b5c-5b80-4c24-8ecc-1ea090b4e379
 		summarizeBy: none
 		sourceColumn: Sentence Date
 
@@ -39,6 +44,7 @@ table Supervision
 
 	column Sentence
 		dataType: string
+		lineageTag: e07972c1-c878-423f-82b4-feb27dd20193
 		summarizeBy: none
 		sourceColumn: Sentence
 		sortByColumn: 'Sentence Sort'
@@ -46,23 +52,27 @@ table Supervision
 	column 'Sentence Sort'
 		dataType: int64
 		isHidden
+		lineageTag: 1948a023-7b1a-48af-9fe9-8e58940f0096
 		summarizeBy: none
 		sourceColumn: Sentence Sort
 
 	column 'Court Key'
 		dataType: int64
 		isHidden
+		lineageTag: e8990748-7350-4b6d-90dd-d3b45cadf4d4
 		summarizeBy: none
 		sourceColumn: Court Key
 
 	column 'Level Key'
 		dataType: int64
 		isHidden
+		lineageTag: d6720907-18a2-4171-91aa-a5985aa0a300
 		summarizeBy: none
 		sourceColumn: Level Key
 
 	column Ending
 		dataType: string
+		lineageTag: ee1b49fb-e089-4c03-a002-c83dfa252080
 		summarizeBy: none
 		sourceColumn: Ending
 		sortByColumn: 'Ending Sort'
@@ -70,12 +80,14 @@ table Supervision
 	column 'Ending Sort'
 		dataType: int64
 		isHidden
+		lineageTag: ada57658-4be9-4793-980b-3bb0d54240c0
 		summarizeBy: none
 		sourceColumn: Ending Sort
 
 	column 'Days to End'
 		dataType: int64
 		formatString: #,0
+		lineageTag: d148f17f-beff-4635-8ac7-51d9fddd07bb
 		summarizeBy: none
 		sourceColumn: Days to End
 

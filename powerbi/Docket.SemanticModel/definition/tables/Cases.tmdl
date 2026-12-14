@@ -1,10 +1,12 @@
 /// One row per criminal case filing in Harris County district and county criminal courts, filed since 2000 (later supervision events folded in). Personal fields removed.
 table Cases
+	lineageTag: a6a4c1c1-334b-4bbb-a279-4d84d2684cd4
 
 	/// New criminal cases filed in the period (excludes motions to revoke or adjudicate and other proceedings).
 	measure 'New Cases Filed' = CALCULATE ( COUNTROWS ( 'Cases' ), 'Filing Type'[Filing Type] = "New case", KEEPFILTERS ( NOT ISBLANK ( 'Calendar'[Date] ) ) )
 		formatString: #,0
 		displayFolder: Caseload
+		lineageTag: 5323ba53-5fa0-423d-8b4a-bd88d7c230d7
 
 	/// New cases whose disposition date falls in the period.
 	measure 'Cases Disposed' =
@@ -17,30 +19,36 @@ table Cases
 			)
 		formatString: #,0
 		displayFolder: Caseload
+		lineageTag: 264a20f9-d58e-47d6-bfd5-400f3cf58aeb
 
 	/// Cases disposed divided by new cases filed. Above 100% means the backlog is shrinking.
 	measure 'Clearance Rate' = DIVIDE ( [Cases Disposed], [New Cases Filed] )
 		formatString: 0.0%
 		displayFolder: Caseload
+		lineageTag: 53bedcd4-5365-4e66-aa74-973bd6bf1b57
 
 	/// Bar color for clearance rate: highlights periods when the backlog grew fastest (under 95%).
 	measure 'Clearance Color' = IF ( [Clearance Rate] < 0.95, "#f47230", "#BDBDBD" )
 		displayFolder: Formatting
+		lineageTag: f30fb493-14b1-4d9f-b2fb-7662de5b6f5e
 
 	/// Motions to revoke probation or adjudicate guilt filed on existing cases.
 	measure 'Motions to Revoke Filed' = CALCULATE ( COUNTROWS ( 'Cases' ), 'Filing Type'[Filing Type] = "Motion to revoke or adjudicate", KEEPFILTERS ( NOT ISBLANK ( 'Calendar'[Date] ) ) )
 		formatString: #,0
 		displayFolder: Caseload
+		lineageTag: 6d8dd3aa-b104-415c-b13a-6fe5ed9936af
 
 	/// New cases filed in felony (district) courts.
 	measure 'Felony Cases Filed' = CALCULATE ( [New Cases Filed], 'Court'[Division] = "Felony" )
 		formatString: #,0
 		displayFolder: Caseload
+		lineageTag: 43fd2086-78a9-4848-9ff5-0f1f452c2966
 
 	/// New cases filed in misdemeanor (county) courts.
 	measure 'Misdemeanor Cases Filed' = CALCULATE ( [New Cases Filed], 'Court'[Division] = "Misdemeanor" )
 		formatString: #,0
 		displayFolder: Caseload
+		lineageTag: 8e69de4f-0e7d-4ae3-8899-b2432422ddcc
 
 	/// Median days from filing to disposition, for new cases disposed in the period.
 	measure 'Median Days to Disposition' =
@@ -52,6 +60,7 @@ table Cases
 			)
 		formatString: #,0
 		displayFolder: Time to disposition
+		lineageTag: e2d007a4-9093-4aca-9d56-38869f0ad3ff
 
 	/// Average days from filing to disposition, for new cases disposed in the period. Pulled up by a few very old cases; compare with the median.
 	measure 'Average Days to Disposition' =
@@ -63,50 +72,60 @@ table Cases
 			)
 		formatString: #,0
 		displayFolder: Time to disposition
+		lineageTag: 047b093c-3777-4ccd-b93a-d08963f4808d
 
 	/// Share of cases disposed in the period that took 180 days or less.
 	measure '% Disposed Within 180 Days' = DIVIDE ( CALCULATE ( [Cases Disposed], 'Cases'[Days to Disposition] <= 180 ), [Cases Disposed] )
 		formatString: 0%
 		displayFolder: Time to disposition
+		lineageTag: 5cac7306-34bc-425e-ba12-9c886bae8c26
 
 	/// Share of disposed cases that were dismissed.
 	measure 'Dismissal Rate' = DIVIDE ( CALCULATE ( [Cases Disposed], 'Disposition'[Outcome] = "Dismissed" ), [Cases Disposed] )
 		formatString: 0.0%
 		displayFolder: Outcomes
+		lineageTag: c6b282cc-0d0a-472e-a480-c78db7877e87
 
 	/// Share of disposed cases ending in a conviction, including probation (community supervision after a guilty finding).
 	measure 'Conviction Rate' = DIVIDE ( CALCULATE ( [Cases Disposed], 'Disposition'[Outcome] IN { "Convicted", "Probation" } ), [Cases Disposed] )
 		formatString: 0.0%
 		displayFolder: Outcomes
+		lineageTag: f50c902c-30e3-41b9-970a-c77b32844168
 
 	/// Share of disposed cases given deferred adjudication (supervision without a conviction if completed).
 	measure 'Deferred Adjudication Rate' = DIVIDE ( CALCULATE ( [Cases Disposed], 'Disposition'[Outcome] = "Deferred adjudication" ), [Cases Disposed] )
 		formatString: 0.0%
 		displayFolder: Outcomes
+		lineageTag: 658262ab-a996-432f-af1e-d0cf8dce360d
 
 	/// Share of disposed cases decided by a jury or bench trial.
 	measure 'Trial Rate' = DIVIDE ( CALCULATE ( [Cases Disposed], 'Disposition'[Went to Trial] = "Yes" ), [Cases Disposed] )
 		formatString: 0.0%
 		displayFolder: Outcomes
+		lineageTag: c2525ef9-97e9-460f-9c08-52b61eb3427c
 
 	/// Every filing record checked by the data-quality rules, including duplicate copies.
 	measure 'Records Checked' = CALCULATE ( COUNTROWS ( 'Cases' ), KEEPFILTERS ( NOT ISBLANK ( 'Calendar'[Date] ) ) ) + [Duplicates Removed]
 		formatString: #,0
 		displayFolder: Data quality
+		lineageTag: 36b79d4a-079a-45c0-8a1f-01027658ee06
 
 	/// Records failing at least one data-quality rule (duplicate copies count once each).
 	measure 'Records With Issues' = CALCULATE ( COUNTROWS ( 'Cases' ), 'Cases'[DQ Issues] > 0, KEEPFILTERS ( NOT ISBLANK ( 'Calendar'[Date] ) ) ) + [Duplicates Removed]
 		formatString: #,0
 		displayFolder: Data quality
+		lineageTag: f0c4550c-695a-4723-9cb2-a7c53a6c3cba
 
 	/// Records with issues divided by records checked.
 	measure 'Issue Rate' = DIVIDE ( [Records With Issues], [Records Checked] )
 		formatString: 0.0%
 		displayFolder: Data quality
+		lineageTag: ada101f5-3bb3-421e-a36f-33ae057b669f
 
 	column 'Filed Date'
 		dataType: dateTime
 		isHidden
+		lineageTag: f22a0453-d209-444e-bf63-3b6d0c2d2db0
 		summarizeBy: none
 		sourceColumn: Filed Date
 
@@ -115,6 +134,7 @@ table Cases
 	column 'Disposed Date'
 		dataType: dateTime
 		isHidden
+		lineageTag: 9bc60358-44d8-4867-8d37-63c52c91ff45
 		summarizeBy: none
 		sourceColumn: Disposed Date
 
@@ -123,84 +143,98 @@ table Cases
 	column 'Court Key'
 		dataType: int64
 		isHidden
+		lineageTag: 88e58035-48b4-487e-a5c2-04ef71f2d029
 		summarizeBy: none
 		sourceColumn: Court Key
 
 	column 'Level Key'
 		dataType: int64
 		isHidden
+		lineageTag: 5120da8b-6f76-48ef-89c3-9c19fda269d9
 		summarizeBy: none
 		sourceColumn: Level Key
 
 	column 'Offense Key'
 		dataType: int64
 		isHidden
+		lineageTag: 2b95e5c9-f20c-4daa-96d1-182e56688610
 		summarizeBy: none
 		sourceColumn: Offense Key
 
 	column 'Disposition Key'
 		dataType: int64
 		isHidden
+		lineageTag: ab00cd50-f829-4f31-acf5-ad439740163c
 		summarizeBy: none
 		sourceColumn: Disposition Key
 
 	column 'Status Key'
 		dataType: int64
 		isHidden
+		lineageTag: 84192770-7d1e-4ebf-8799-f850756a0809
 		summarizeBy: none
 		sourceColumn: Status Key
 
 	column 'Attorney Key'
 		dataType: int64
 		isHidden
+		lineageTag: 444d6ed9-34e9-478c-9a6d-fefddcc7b592
 		summarizeBy: none
 		sourceColumn: Attorney Key
 
 	column 'Agency Key'
 		dataType: int64
 		isHidden
+		lineageTag: f84db938-9e20-4975-be6f-02478e7489d5
 		summarizeBy: none
 		sourceColumn: Agency Key
 
 	column 'Filing Type Key'
 		dataType: int64
 		isHidden
+		lineageTag: 6c1b2231-ec26-4bb3-ad4f-3a3e21820f58
 		summarizeBy: none
 		sourceColumn: Filing Type Key
 
 	column 'Later Event Key'
 		dataType: int64
 		isHidden
+		lineageTag: 42729369-b419-4b53-a4d0-faf9c456cf95
 		summarizeBy: none
 		sourceColumn: Later Event Key
 
 	column 'Bond Amount'
 		dataType: int64
 		formatString: \$#,0
+		lineageTag: 426f1022-4430-489d-982a-20940294ead0
 		summarizeBy: none
 		sourceColumn: Bond Amount
 
 	column 'Days to Disposition'
 		dataType: int64
 		formatString: #,0
+		lineageTag: bcc44fc3-99a2-4180-9bd0-1f40cbd6fade
 		summarizeBy: none
 		sourceColumn: Days to Disposition
 
 	column 'Is Pending'
 		dataType: int64
 		isHidden
+		lineageTag: 4b8265ca-903f-4165-b6b1-5463882c479e
 		summarizeBy: none
 		sourceColumn: Is Pending
 
 	column 'Pending Age Days'
 		dataType: int64
 		formatString: #,0
+		lineageTag: e12b3eee-a715-4e6d-95be-1dafe4968ea4
 		summarizeBy: none
 		sourceColumn: Pending Age Days
 
 	column 'DQ Issues'
 		dataType: int64
 		formatString: 0
+		lineageTag: d6407286-1745-40a5-baa0-3f988aac5c64
 		summarizeBy: none
 		sourceColumn: DQ Issues
 

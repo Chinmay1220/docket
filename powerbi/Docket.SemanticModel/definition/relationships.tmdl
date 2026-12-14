@@ -78,3 +78,4 @@ relationship rel19_DataQuality_CourtKey
 relationship rel20_DataQuality_RuleKey
 	fromColumn: 'Data Quality'.'Rule Key'
 	toColumn: 'DQ Rule'.'Rule Key'
+

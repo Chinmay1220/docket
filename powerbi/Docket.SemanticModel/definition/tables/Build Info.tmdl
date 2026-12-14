@@ -1,9 +1,11 @@
 /// When the source extract was produced and how many rows were read.
 table 'Build Info'
+	lineageTag: 3c1b0388-b597-483c-b7e8-53d4ef0dbe04
 
 	column 'Extract Date'
 		dataType: dateTime
 		formatString: mmm d, yyyy
+		lineageTag: 3c028065-45a3-44d1-b689-45810902f55e
 		summarizeBy: none
 		sourceColumn: Extract Date
 
@@ -12,12 +14,14 @@ table 'Build Info'
 	column 'Rows Read'
 		dataType: int64
 		formatString: #,0
+		lineageTag: a96094c8-401a-4d3a-95fb-8b5e49d8974d
 		summarizeBy: none
 		sourceColumn: Rows Read
 
 	column 'Exact Duplicates'
 		dataType: int64
 		formatString: #,0
+		lineageTag: 926272a2-df20-4761-b81b-b2f30db1e4f3
 		summarizeBy: none
 		sourceColumn: Exact Duplicates
 

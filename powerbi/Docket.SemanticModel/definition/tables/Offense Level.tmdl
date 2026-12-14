@@ -1,27 +1,32 @@
 /// Texas offense levels, from capital felony down to Class C misdemeanor.
 table 'Offense Level'
+	lineageTag: d8503fd4-587b-4c11-bcb2-cbef072e26f4
 
 	column 'Level Key'
 		dataType: int64
 		isHidden
 		isKey
+		lineageTag: faf4e7b1-7fa3-425b-8bf6-56447317cb1f
 		summarizeBy: none
 		sourceColumn: Level Key
 
 	column 'Offense Level'
 		dataType: string
+		lineageTag: 247a50a3-a88e-4196-883f-8d4e05d42805
 		summarizeBy: none
 		sourceColumn: Offense Level
 		sortByColumn: 'Level Sort'
 
 	column 'Level Group'
 		dataType: string
+		lineageTag: f7d2f0c8-c377-4814-8d30-bc0ee8ce7776
 		summarizeBy: none
 		sourceColumn: Level Group
 
 	column 'Level Sort'
 		dataType: int64
 		isHidden
+		lineageTag: 1d972224-da4f-4bba-8d85-258410d5f03d
 		summarizeBy: none
 		sourceColumn: Level Sort
 

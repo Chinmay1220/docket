@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "issueRateByFy",
   "position": {
     "x": 864,
@@ -28,8 +28,8 @@
               },
               "queryRef": "Calendar.FY",
               "nativeQueryRef": "Fiscal year",
-              "displayName": "Fiscal year",
-              "active": true
+              "active": true,
+              "displayName": "Fiscal year"
             }
           ]
         },
@@ -68,8 +68,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

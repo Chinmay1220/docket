@@ -1,25 +1,30 @@
 /// Instrument type of the filing. New cases are counted separately from motions to revoke probation or adjudicate guilt, as OCA does.
 table 'Filing Type'
+	lineageTag: 701c6c93-b4f1-43ca-90e5-cc58fb9929c0
 
 	column 'Filing Type Key'
 		dataType: int64
 		isHidden
 		isKey
+		lineageTag: bf51de58-45d7-4143-ac66-13d90f2beac4
 		summarizeBy: none
 		sourceColumn: Filing Type Key
 
 	column 'Instrument Code'
 		dataType: string
+		lineageTag: 879cf53a-f731-44b8-8a75-99d0bfc7e0da
 		summarizeBy: none
 		sourceColumn: Instrument Code
 
 	column Instrument
 		dataType: string
+		lineageTag: 29d56243-5572-4dd6-90b8-ef7b3fe832df
 		summarizeBy: none
 		sourceColumn: Instrument
 
 	column 'Filing Type'
 		dataType: string
+		lineageTag: 654e1956-bfc6-46e3-a1b1-ec75182e8fc2
 		summarizeBy: none
 		sourceColumn: Filing Type
 		sortByColumn: 'Filing Type Sort'
@@ -27,6 +32,7 @@ table 'Filing Type'
 	column 'Filing Type Sort'
 		dataType: int64
 		isHidden
+		lineageTag: 5f2aedf2-368c-4b2a-b1d0-6c805a1be286
 		summarizeBy: none
 		sourceColumn: Filing Type Sort
 

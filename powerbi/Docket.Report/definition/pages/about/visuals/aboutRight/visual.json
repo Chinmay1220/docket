@@ -43,7 +43,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Clearance rate: cases disposed \u00f7 new cases filed in the same period.",
+                    "value": "Clearance rate: cases disposed ÷ new cases filed in the same period.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10pt",

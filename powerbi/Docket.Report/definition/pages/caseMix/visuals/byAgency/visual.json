@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "byAgency",
   "position": {
     "x": 1192,
@@ -28,8 +28,8 @@
               },
               "queryRef": "Agency.Agency",
               "nativeQueryRef": "Agency",
-              "displayName": "Agency",
-              "active": true
+              "active": true,
+              "displayName": "Agency"
             }
           ]
         },
@@ -68,8 +68,7 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

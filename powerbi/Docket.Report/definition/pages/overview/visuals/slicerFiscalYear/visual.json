@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "slicerFiscalYear",
   "position": {
     "x": 12,
@@ -28,8 +28,8 @@
               },
               "queryRef": "Calendar.Fiscal Year",
               "nativeQueryRef": "Fiscal year",
-              "displayName": "Fiscal year",
-              "active": true
+              "active": true,
+              "displayName": "Fiscal year"
             }
           ]
         }
@@ -113,6 +113,11 @@
               }
             }
           }
+        }
+      ],
+      "general": [
+        {
+          "properties": {}
         }
       ]
     },
@@ -239,5 +244,23 @@
       "filterChanges": true
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "51afda488535707f52c7",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Calendar"
+              }
+            },
+            "Property": "Fiscal Year"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
   }
 }

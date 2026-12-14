@@ -1,11 +1,13 @@
 /// Daily calendar. Fiscal Year follows the Texas state fiscal year (Sep 1 to Aug 31), which OCA uses for its annual reports.
 table Calendar
+	lineageTag: 19a641f0-a213-4622-9e53-afed1564427c
 	dataCategory: Time
 
 	column Date
 		dataType: dateTime
 		isKey
 		formatString: Short Date
+		lineageTag: 6b1ee727-a00c-4298-b0c5-fc3de7b0d512
 		summarizeBy: none
 		sourceColumn: Date
 
@@ -14,6 +16,7 @@ table Calendar
 	column Year
 		dataType: int64
 		formatString: 0
+		lineageTag: c6cb2c7d-6e18-470e-83fd-05951c6ad6ae
 		summarizeBy: none
 		sourceColumn: Year
 
@@ -21,12 +24,14 @@ table Calendar
 		dataType: int64
 		isHidden
 		formatString: 0
+		lineageTag: 3de2b1aa-9116-4201-b606-7fae871ebf92
 		summarizeBy: none
 		sourceColumn: Month Number
 
 	column Month
 		dataType: dateTime
 		formatString: mmm yyyy
+		lineageTag: 5f335a1b-9213-402e-852f-81164895083b
 		summarizeBy: none
 		sourceColumn: Month
 
@@ -34,6 +39,7 @@ table Calendar
 
 	column 'Month Name'
 		dataType: string
+		lineageTag: e39288bc-b64b-479a-ae66-09185abdf00b
 		summarizeBy: none
 		sourceColumn: Month Name
 		sortByColumn: 'Month Number'
@@ -42,17 +48,20 @@ table Calendar
 		dataType: int64
 		isHidden
 		formatString: 0
+		lineageTag: 70251b3f-897c-4bf5-860c-78fbb6cc8371
 		summarizeBy: none
 		sourceColumn: Fiscal Year Number
 
 	column 'Fiscal Year'
 		dataType: string
+		lineageTag: 775e170c-0b3f-4145-a685-8df2049fdba1
 		summarizeBy: none
 		sourceColumn: Fiscal Year
 		sortByColumn: 'Fiscal Year Number'
 
 	column FY
 		dataType: string
+		lineageTag: 373c29d7-8d28-4373-bc52-96905ecd7e7b
 		summarizeBy: none
 		sourceColumn: FY
 		sortByColumn: 'Fiscal Year Number'

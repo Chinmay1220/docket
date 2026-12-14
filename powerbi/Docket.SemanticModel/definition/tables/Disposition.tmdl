@@ -1,20 +1,24 @@
 /// How a case ended, as recorded by the clerk, grouped into outcomes.
 table Disposition
+	lineageTag: 0b028863-6654-49fe-a943-752832916f92
 
 	column 'Disposition Key'
 		dataType: int64
 		isHidden
 		isKey
+		lineageTag: 3d0f86d0-4e2f-4f3d-9a54-4a46aadc52f3
 		summarizeBy: none
 		sourceColumn: Disposition Key
 
 	column Disposition
 		dataType: string
+		lineageTag: 5d6e4183-0133-4e80-8b09-1aa979cb1e1b
 		summarizeBy: none
 		sourceColumn: Disposition
 
 	column Outcome
 		dataType: string
+		lineageTag: eef4af1b-dc1c-4ac4-9396-555c400664c1
 		summarizeBy: none
 		sourceColumn: Outcome
 		sortByColumn: 'Outcome Sort'
@@ -22,11 +26,13 @@ table Disposition
 	column 'Outcome Sort'
 		dataType: int64
 		isHidden
+		lineageTag: 320efede-0725-4e94-a657-fcef6b3b5f0b
 		summarizeBy: none
 		sourceColumn: Outcome Sort
 
 	column 'Went to Trial'
 		dataType: string
+		lineageTag: a675165f-e8a4-4ee5-bc37-5b6a4a2d92a9
 		summarizeBy: none
 		sourceColumn: Went to Trial
 

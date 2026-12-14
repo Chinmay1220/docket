@@ -1,20 +1,24 @@
 /// How the defense attorney is connected to the case (appointed, public defender, hired).
 table Attorney
+	lineageTag: ec2782a5-bb6c-491f-a1d4-b4905cc64359
 
 	column 'Attorney Key'
 		dataType: int64
 		isHidden
 		isKey
+		lineageTag: ad420b72-5e36-475e-b12a-398067d1c1a8
 		summarizeBy: none
 		sourceColumn: Attorney Key
 
 	column 'Attorney Connection'
 		dataType: string
+		lineageTag: 6196ba67-2f21-4902-bed7-61ee797cdca0
 		summarizeBy: none
 		sourceColumn: Attorney Connection
 
 	column 'Attorney Type'
 		dataType: string
+		lineageTag: 8a3fd9b6-10c5-4ba7-9625-7c2630fc400d
 		summarizeBy: none
 		sourceColumn: Attorney Type
 		sortByColumn: 'Attorney Type Sort'
@@ -22,6 +26,7 @@ table Attorney
 	column 'Attorney Type Sort'
 		dataType: int64
 		isHidden
+		lineageTag: 641d637e-8554-46ec-ba73-1a89c680ede0
 		summarizeBy: none
 		sourceColumn: Attorney Type Sort
 

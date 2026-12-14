@@ -1,5 +1,6 @@
 /// New cases still open at each month end, by court, offense level and age. Built from every year downloaded, so older open cases are included.
 table 'Pending Snapshot'
+	lineageTag: 541a0a42-68c0-498f-978b-43f3c7cadffa
 
 	/// New cases open at the end of the period (latest month end in the filter). Includes inactive cases such as outstanding warrants.
 	measure 'Pending Cases' =
@@ -8,20 +9,24 @@ table 'Pending Snapshot'
 			    CALCULATE ( SUM ( 'Pending Snapshot'[Cases] ), 'Pending Snapshot'[Month End] = LastMonthEnd )
 		formatString: #,0
 		displayFolder: Backlog
+		lineageTag: 6532c06a-a4eb-4619-ba75-e03204c866d7
 
 	/// Open cases filed more than 365 days before the period end.
 	measure 'Pending Over 1 Year' = CALCULATE ( [Pending Cases], 'Pending Snapshot'[Age Bucket] = "Over 1 year" )
 		formatString: #,0
 		displayFolder: Backlog
+		lineageTag: 7f7f07eb-a32f-4eca-8874-6960a1a51440
 
 	/// Share of open cases older than one year.
 	measure '% Pending Over 1 Year' = DIVIDE ( [Pending Over 1 Year], [Pending Cases] )
 		formatString: 0.0%
 		displayFolder: Backlog
+		lineageTag: a358fb94-7d07-4994-9795-b129bbe7c5ab
 
 	column 'Month End'
 		dataType: dateTime
 		isHidden
+		lineageTag: f3ed6b98-af80-44be-a4a6-a23a1608f9f4
 		summarizeBy: none
 		sourceColumn: Month End
 
@@ -30,17 +35,20 @@ table 'Pending Snapshot'
 	column 'Court Key'
 		dataType: int64
 		isHidden
+		lineageTag: febcd60e-0e79-45be-b577-25d8082580c9
 		summarizeBy: none
 		sourceColumn: Court Key
 
 	column 'Level Key'
 		dataType: int64
 		isHidden
+		lineageTag: 5b37c1ca-470e-4605-90dd-07acd3f2c806
 		summarizeBy: none
 		sourceColumn: Level Key
 
 	column 'Age Bucket'
 		dataType: string
+		lineageTag: b0f117ca-8272-468b-b0ed-fd46d3e59eb3
 		summarizeBy: none
 		sourceColumn: Age Bucket
 		sortByColumn: 'Age Bucket Sort'
@@ -48,12 +56,14 @@ table 'Pending Snapshot'
 	column 'Age Bucket Sort'
 		dataType: int64
 		isHidden
+		lineageTag: b6aabd5b-500a-4fed-a970-a52cc61d5b20
 		summarizeBy: none
 		sourceColumn: Age Bucket Sort
 
 	column Cases
 		dataType: int64
 		isHidden
+		lineageTag: b8fe5fdb-46d2-4875-bbe4-d8c4960fddf1
 		summarizeBy: none
 		sourceColumn: Cases
 

@@ -1,20 +1,24 @@
 /// Complainant (usually arresting) agency. The 12 largest keep their names; the rest are grouped.
 table Agency
+	lineageTag: a7c3a0a3-71c9-442d-b7f5-b99b0047b78e
 
 	column 'Agency Key'
 		dataType: int64
 		isHidden
 		isKey
+		lineageTag: 9089a350-a88e-4a2c-bf30-5d0e52d35b97
 		summarizeBy: none
 		sourceColumn: Agency Key
 
 	column 'Agency (as recorded)'
 		dataType: string
+		lineageTag: e16be8d4-e97d-4699-b8e3-1270bf6d8373
 		summarizeBy: none
 		sourceColumn: Agency (as recorded)
 
 	column Agency
 		dataType: string
+		lineageTag: 659ae355-2d1a-4505-80e5-d1c5282a6f2b
 		summarizeBy: none
 		sourceColumn: Agency
 

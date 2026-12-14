@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
   "themeCollection": {
     "baseTheme": {
       "name": "CY24SU10",
@@ -37,13 +37,8 @@
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "docket-theme.json",
-          "path": "docket-theme.json",
-          "type": "CustomTheme"
-        },
-        {
-          "name": "bg_overview.png",
-          "path": "bg_overview.png",
+          "name": "bg_about.png",
+          "path": "bg_about.png",
           "type": "Image"
         },
         {
@@ -62,19 +57,24 @@
           "type": "Image"
         },
         {
-          "name": "bg_outcomes.png",
-          "path": "bg_outcomes.png",
-          "type": "Image"
-        },
-        {
           "name": "bg_dataQuality.png",
           "path": "bg_dataQuality.png",
           "type": "Image"
         },
         {
-          "name": "bg_about.png",
-          "path": "bg_about.png",
+          "name": "bg_outcomes.png",
+          "path": "bg_outcomes.png",
           "type": "Image"
+        },
+        {
+          "name": "bg_overview.png",
+          "path": "bg_overview.png",
+          "type": "Image"
+        },
+        {
+          "name": "docket-theme.json",
+          "path": "docket-theme.json",
+          "type": "CustomTheme"
         }
       ]
     }
@@ -85,5 +85,6 @@
     "defaultDrillFilterOtherVisuals": true,
     "allowChangeFilterTypes": true,
     "useEnhancedTooltips": true
-  }
+  },
+  "linguisticSchemaSyncVersion": 2
 }
